@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora Asesoría Educativa — Apoyo inteligente para docentes en Panamá</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:        #1a1a2e;
+      --ink-soft:   #4a4a6a;
+      --aurora:     #6c63ff;
+      --aurora-dim: #e8e6ff;
+      --aurora-dark:#4a42cc;
+      --bg:         #f9f8ff;
+      --white:      #ffffff;
+      --rule:       #dddaf5;
+      --radius:     12px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--aurora);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: white;
+    }
+
+    .brand-name {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+    }
+
+    .brand-name span {
+      color: var(--aurora);
+    }
+
+    .nav-cta {
+      background: var(--aurora);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--aurora-dim);
+      color: var(--aurora);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(36px, 6vw, 58px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--aurora);
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--ink-soft);
+      max-width: 520px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--aurora);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--ink);
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid var(--rule);
+    }
+
+    /* CHAT PREVIEW */
+    .chat-preview {
+      max-width: 360px;
+      margin: 56px auto 0;
+      background: #e5ddd5;
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: left;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      margin-bottom: 14px;
+    }
+
+    .chat-avatar {
+      width: 36px;
+      height: 36px;
+      background: var(--aurora);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+    }
+
+    .chat-info strong {
+      display: block;
+      font-size: 14px;
+      color: #1a1a1a;
+    }
+
+    .chat-info span {
+      font-size: 11px;
+      color: #666;
+    }
+
+    .bubble {
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin-bottom: 8px;
+      max-width: 88%;
+    }
+
+    .bubble.received {
+      background: white;
+      border-top-left-radius: 3px;
+    }
+
+    .bubble.sent {
+      background: #dcf8c6;
+      border-top-right-radius: 3px;
+      margin-left: auto;
+    }
+
+    .bubble-time {
+      font-size: 10px;
+      color: #999;
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    /* FEATURES */
+    .features {
+      padding: 72px 0;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--aurora);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: 34px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+      margin-bottom: 48px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    /* HOW IT WORKS */
+    .how {
+      padding: 72px 0;
+      background: var(--white);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .step {
+      text-align: center;
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      background: var(--aurora-dim);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--aurora);
+      margin: 0 auto 16px;
+    }
+
+    .step h3 {
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* CTA */
+    .cta-section {
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .cta-box {
+      background: var(--aurora);
+      border-radius: 20px;
+      padding: 56px 32px;
+      color: white;
+    }
+
+    .cta-box h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 34px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .cta-box p {
+      font-size: 17px;
+      opacity: 0.85;
+      margin-bottom: 32px;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--aurora);
+      padding: 14px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-inner p {
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .footer-inner a {
+      font-size: 13px;
+      color: var(--aurora);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div class="brand-name">Aurora <span>Asesoría Educativa</span></div>
+      </div>
+      <a class="nav-cta" href="https://wa.me/50767925914">
+        💬 Escribir por WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">🇵🇦 Servicio para docentes en Panamá</div>
+    <h1>Tu asesora educativa<br><em>en WhatsApp</em></h1>
+    <p>Aurora Asesoría Educativa genera planeamientos, ejercicios, exámenes y reportes para docentes panameños — en segundos, por WhatsApp.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://wa.me/50767925914">💬 Comenzar ahora</a>
+      <a class="btn-secondary" href="#servicios">Ver servicios</a>
+    </div>
+
+    <!-- Chat preview -->
+    <div class="chat-preview">
+      <div class="chat-header">
+        <div class="chat-avatar">✦</div>
+        <div class="chat-info">
+          <strong>Aurora Asesoría Educativa</strong>
+          <span>Servicio educativo · En línea</span>
+        </div>
+      </div>
+      <div class="bubble received">
+        Hola profe 👋 Soy Aurora. ¿Qué necesitas hoy — un planeamiento, ejercicios o un examen?
+        <div class="bubble-time">9:01 a.m.</div>
+      </div>
+      <div class="bubble sent">
+        Necesito un planeamiento de Ciencias Naturales para 3er grado, tema: el sistema solar.
+        <div class="bubble-time">9:02 a.m.</div>
+      </div>
+      <div class="bubble received">
+        ✅ Listo. Te envío el planeamiento completo alineado al currículo MEDUCA con objetivos, actividades y evaluación.
+        <div class="bubble-time">9:02 a.m.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="servicios">
+  <div class="container">
+    <div class="section-label">Servicios</div>
+    <h2 class="section-title">Todo lo que Aurora hace por ti</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Planeamientos semanales</h3>
+        <p>Planes de clase completos alineados al currículo oficial de MEDUCA, listos para usar en el aula.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✏️</div>
+        <h3>Ejercicios y hojas de trabajo</h3>
+        <p>Actividades y ejercicios prácticos para cualquier materia y grado de primaria, con imágenes educativas.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <h3>Exámenes y pruebas</h3>
+        <p>Evaluaciones personalizadas con diferentes tipos de preguntas, listas para imprimir o compartir.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Reportes de calificaciones</h3>
+        <p>Documentos de calificaciones y reportes de progreso estudiantil listos para entregar a padres y directivos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="container">
+    <div class="section-label">Cómo funciona</div>
+    <h2 class="section-title">Tan fácil como enviar un mensaje</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Escríbele a Aurora</h3>
+        <p>Envía un mensaje por WhatsApp describiendo lo que necesitas — materia, grado y tema.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Aurora lo genera</h3>
+        <p>En segundos, Aurora crea el material educativo alineado al currículo panameño.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Úsalo en tu clase</h3>
+        <p>Recibe el documento listo para imprimir o compartir con tus estudiantes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Empieza a ahorrar tiempo hoy</h2>
+      <p>Miles de docentes en Panamá ya pueden dedicar más tiempo a sus estudiantes y menos a la papelería.</p>
+      <a class="btn-white" href="https://wa.me/50767925914">
+        💬 Hablar con Aurora
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <p>© 2026 Aurora Asesoría Educativa — República de Panamá</p>
+      <a href="politica-privacidad-aurora.html">Política de privacidad</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
